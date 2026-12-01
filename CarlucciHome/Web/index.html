@@ -1546,7 +1546,7 @@ function installPWA() {
       + '<button id="bio-tg" style="width:52px;height:32px;border-radius:16px;border:none;position:relative;cursor:pointer;-webkit-appearance:none;transition:background .2s" onclick="toggleBio()"><span id="bio-knob" style="position:absolute;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .2s"></span></button></div>'
       + '<div style="height:1px;background:var(--border);margin:14px 0 2px"></div>';
     const sb = document.querySelector('#sh-settings .sh-body');
-    sb.insertBefore(bs, sb.children[1] || null);
+    sb.insertBefore(bs, WIN ? sb.firstChild : (sb.children[1] || null));
 
     function drawToggle(){
       const on = bioOn();
