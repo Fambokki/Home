@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-using Windows.Foundation;
+using IAsyncOpResult = Windows.Foundation.IAsyncOperation<Windows.Security.Credentials.UI.UserConsentVerificationResult>;
 using Windows.Security.Credentials.UI;
 
 namespace CarlucciHome;
@@ -225,10 +225,10 @@ public class MainForm : Form
         {
             if (string.IsNullOrEmpty(reason)) reason = "Sblocca Carlucci'sHome";
             // Su desktop la finestra di Windows Hello va legata alla nostra finestra, altrimenti può finire dietro
-            IAsyncOperation<UserConsentVerificationResult> op = null;
+            IAsyncOpResult op = null;
             var interop = typeof(UserConsentVerifier).Assembly.GetType("Windows.Security.Credentials.UI.UserConsentVerifierInterop");
             var mi = interop?.GetMethod("RequestVerificationForWindowAsync", new[] { typeof(IntPtr), typeof(string) });
-            if (mi != null) op = mi.Invoke(null, new object[] { Handle, reason }) as IAsyncOperation<UserConsentVerificationResult>;
+            if (mi != null) op = mi.Invoke(null, new object[] { Handle, reason }) as IAsyncOpResult;
             op ??= UserConsentVerifier.RequestVerificationAsync(reason);
             ok = await op == UserConsentVerificationResult.Verified;
         }
