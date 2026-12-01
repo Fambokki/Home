@@ -29,9 +29,9 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
   </ItemGroup>
 
-  <!-- L'app web (la stessa dell'iPhone) viene incorporata nell'exe -->
+  <!-- Interfaccia per computer, incorporata nell exe -->
   <ItemGroup>
-    <EmbeddedResource Include="..\CarlucciHome\Web\**\*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="web\**\*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

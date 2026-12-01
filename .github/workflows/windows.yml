@@ -3,6 +3,7 @@ name: Compila Windows
 on:
   push:
     branches: [main]
+    paths: ['windows/**', '.github/workflows/windows.yml']
   workflow_dispatch:
 
 permissions:
