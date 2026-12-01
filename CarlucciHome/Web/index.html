@@ -309,6 +309,23 @@ details.more .form-group input,details.more .form-group textarea{background:var(
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 ::-webkit-scrollbar{width:0;height:0;}
+/* ── Computer (finestra larga) ── */
+@media (min-width:760px){
+  #topbar,#content{width:100%;max-width:780px;margin-left:auto;margin-right:auto;}
+  #backup-banner{width:calc(100% - 32px);max-width:748px;margin-left:auto;margin-right:auto;}
+  #topbar{padding-top:calc(var(--st) + 22px);}
+  .cat-grid{grid-template-columns:repeat(3,1fr);}
+  .cat-tile:last-child:nth-child(odd){grid-column:auto;flex-direction:column;align-items:flex-start;min-height:104px;}
+  #bnav{justify-content:center;gap:8px;}
+  .bnav-tab{flex:0 0 120px;}
+  .sheet-ov{align-items:center;padding:24px;}
+  .sheet{border-radius:24px;max-height:88vh;padding-bottom:12px;animation:pop .22s cubic-bezier(.2,.9,.25,1);}
+  @keyframes pop{from{transform:translateY(16px) scale(.98);opacity:0;}to{transform:none;opacity:1;}}
+  .row:hover,.cloud-opt:hover{background:rgba(16,22,47,.035);}
+  .cat-tile:hover,.att-th:hover{box-shadow:0 2px 4px rgba(16,22,47,.05),0 10px 26px rgba(16,22,47,.10);}
+  #toast{bottom:calc(var(--bnav) + 24px);}
+}
+
 </style>
 </head>
 <body data-view="home">
@@ -1465,6 +1482,7 @@ function installPWA() {
   document.querySelectorAll('[onclick*="openShare"],#sb-exit-item,#menu-exit-item').forEach(e=>e.style.display='none');
 
   /* ─── Selettore icona dell'app ─── */
+  const WIN = window.__PLATFORM__ === 'windows';
   const ICONS = [
     ['AppIcon','Classica'], ['AppIcon-Notte','Notte oro'], ['AppIcon-Chiara','Chiara'],
     ['AppIcon-Cassaforte','Cassaforte'], ['AppIcon-Tramonto','Tramonto'], ['AppIcon-Smeraldo','Smeraldo']
@@ -1481,7 +1499,7 @@ function installPWA() {
   sec.innerHTML = '<div style="font-size:14px;font-weight:800;margin-bottom:10px">🎨 Icona dell\'app</div><div class="ic-grid" id="ic-grid"></div>'
     + '<div style="height:1px;background:var(--border);margin:6px 0 2px"></div>';
   const body = document.querySelector('#sh-settings .sh-body');
-  body.insertBefore(sec, body.firstChild);
+  if (!WIN) body.insertBefore(sec, body.firstChild);
   function drawIcons(){
     document.getElementById('ic-grid').innerHTML = ICONS.map(([id,label]) =>
       '<button class="ic-opt'+(id===curIcon?' on':'')+'" onclick="chooseIcon(\''+id+'\')">'
@@ -1495,7 +1513,7 @@ function installPWA() {
     if (ok) { curIcon = id; drawIcons(); const li = document.querySelector('#lk-logo img'); if (li) li.src = 'icons/' + id + '.png'; }
     else toast('❌ Non è stato possibile cambiare icona');
   };
-  drawIcons();
+  if (!WIN) drawIcons();
   { const li = document.querySelector('#lk-logo img'); if (li) li.src = 'icons/' + curIcon + '.png'; }
 
   /* ─── Blocco automatico quando si esce dall'app ─── */
@@ -1506,8 +1524,8 @@ function installPWA() {
   const BIO = window.__BIOMETRY__ || 'none';
   if (BIO !== 'none') {
     const BIO_KEY = 'csh_bio';
-    const bioName = BIO === 'faceID' ? 'Face ID' : 'Touch ID';
-    const bioIcon = BIO === 'faceID' ? '🙂' : '👆';
+    const bioName = BIO === 'faceID' ? 'Face ID' : BIO === 'windowsHello' ? 'Windows Hello' : 'Touch ID';
+    const bioIcon = BIO === 'faceID' ? '🙂' : BIO === 'windowsHello' ? '🔐' : '👆';
     const bioOn = () => { try { return localStorage.getItem(BIO_KEY) === '1'; } catch(e) { return false; } };
     let bioPurpose = null;
 

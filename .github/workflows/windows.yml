@@ -1,0 +1,37 @@
+name: Compila Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Compila l'exe
+        run: dotnet publish windows/CarlucciHome.Windows.csproj -c Release -o out
+
+      - name: Pubblica la release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp out/CarlucciHome.exe "CarlucciHome-Windows.exe"
+          gh release create "windows-${{ github.run_number }}" "CarlucciHome-Windows.exe" \
+            --title "Carlucci'sHome per Windows (versione ${{ github.run_number }})" \
+            --notes "Scarica CarlucciHome-Windows.exe e aprilo con un doppio clic. Non serve installare nulla."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CarlucciHome-Windows
+          path: CarlucciHome-Windows.exe

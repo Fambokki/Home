@@ -4,3 +4,6 @@ CarlucciHome/Info.plist
 Payload/
 *.ipa
 .DS_Store
+bin/
+obj/
+out/
