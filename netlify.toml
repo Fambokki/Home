@@ -1,0 +1,21 @@
+# Pubblica la PWA di Carlucci'sHome su Netlify direttamente da questo repo.
+# Nessuna compilazione: si pubblica la cartella dell'app web così com'è.
+[build]
+  publish = "CarlucciHome/Web"
+  command = ""
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
